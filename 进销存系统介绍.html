@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能进销存管理系统 - 产品介绍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;600&family=IBM+Plex+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           =========================================== */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+        :root {
+            --title-size: clamp(2rem, 6vw, 4.5rem);
+            --h2-size: clamp(1.5rem, 4vw, 3rem);
+            --h3-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            --body-size: clamp(0.85rem, 1.5vw, 1.1rem);
+            --small-size: clamp(0.7rem, 1.2vw, 0.9rem);
+            --slide-padding: clamp(1.5rem, 5vw, 5rem);
+            --content-gap: clamp(1rem, 2.5vw, 2.5rem);
+            --element-gap: clamp(0.5rem, 1.5vw, 1.5rem);
+        }
+        .card, .container, .content-box {
+            max-width: min(90vw, 1200px);
+            max-height: min(85vh, 800px);
+        }
+        .feature-list, .bullet-list {
+            gap: clamp(0.5rem, 1.5vh, 1.2rem);
+        }
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.5;
+        }
+        .grid {
+            display: grid;
+            gap: clamp(0.75rem, 2vw, 1.5rem);
+        }
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(1rem, 3vw, 2.5rem);
+                --content-gap: clamp(0.75rem, 1.5vw, 1.2rem);
+                --title-size: clamp(1.5rem, 5vw, 3rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 2.5vw, 1.5rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --body-size: clamp(0.7rem, 1.3vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative {
+                display: none;
+            }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.8rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root {
+                --title-size: clamp(1.5rem, 7vw, 3rem);
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+        /* ===========================================
+           THEME VARIABLES (Dark Botanical)
+           =========================================== */
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #e8e4df;
+            --text-secondary: #9a9590;
+            --accent-warm: #d4a574;
+            --accent-pink: #e8b4b8;
+            --accent-gold: #c9b896;
+            --accent-green: #8fbc8f;
+            --font-display: 'Cormorant', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+        }
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        /* ===========================================
+           ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal:nth-child(4) { transition-delay: 0.4s; }
+        .reveal:nth-child(5) { transition-delay: 0.5s; }
+        .reveal:nth-child(6) { transition-delay: 0.6s; }
+        /* ===========================================
+           SLIDE LAYOUTS
+           =========================================== */
+        .slide-title {
+            background: var(--bg-primary);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .slide-content-centered {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .slide-content-left {
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        h1 {
+            font-family: var(--font-display);
+            font-size: var(--title-size);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+        }
+        h2 {
+            font-family: var(--font-display);
+            font-size: var(--h2-size);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: var(--content-gap);
+        }
+        h3 {
+            font-family: var(--font-display);
+            font-size: var(--h3-size);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        p {
+            font-size: var(--body-size);
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+            font-weight: 400;
+            color: var(--accent-warm);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        /* ===========================================
+           DECORATIVE ELEMENTS
+           =========================================== */
+        .bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+        }
+        .shape-warm {
+            width: clamp(250px, 45vw, 600px);
+            height: clamp(250px, 45vw, 600px);
+            background: var(--accent-warm);
+            top: -15%;
+            right: -10%;
+        }
+        .shape-gold {
+            width: clamp(180px, 35vw, 450px);
+            height: clamp(180px, 35vw, 450px);
+            background: var(--accent-gold);
+            bottom: -10%;
+            left: -5%;
+            opacity: 0.15;
+        }
+        .shape-pink {
+            width: clamp(120px, 25vw, 300px);
+            height: clamp(120px, 25vw, 300px);
+            background: var(--accent-pink);
+            top: 60%;
+            right: 20%;
+            opacity: 0.1;
+        }
+        .accent-line {
+            width: 50px;
+            height: 1px;
+            background: var(--accent-warm);
+            margin: 1.5rem auto;
+        }
+        .accent-line-left {
+            margin: 1.5rem 0;
+        }
+        /* ===========================================
+           FEATURE CARDS
+           =========================================== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
+            width: 100%;
+            max-width: 1000px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 2.5vw, 2rem);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.06);
+        }
+        .feature-icon {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 0.75rem;
+        }
+        .feature-card h3 {
+            font-size: var(--h3-size);
+            margin-bottom: 0.5rem;
+        }
+        .feature-card p {
+            font-size: var(--small-size);
+        }
+        /* ===========================================d
+           STATS
+           =========================================== */
+        .stats-row {
+            display: flex;
+            gap: clamp(2rem, 5vw, 4rem);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: var(--content-gap);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 600;
+            color: var(--accent-warm);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        /* ===========================================
+           LIST STYLES
+           =========================================== */
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--element-gap);
+        }
+        .bullet-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .bullet-icon {
+            color: var(--accent-warm);
+            font-size: 1.2em;
+            flex-shrink: 0;
+            margin-top: 0.15em;
+        }
+        /* ===========================================
+           PRICING CARDS
+           =========================================== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
+            width: 100%;
+            max-width: 900px;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: clamp(1.5rem, 2.5vw, 2rem);
+            text-align: center;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: var(--accent-warm);
+            background: rgba(212,165,116,0.08);
+        }
+        .pricing-card.featured::before {
+            content: '推荐';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-warm);
+            color: var(--bg-primary);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+        .pricing-name {
+            font-family: var(--font-display);
+            font-size: var(--h3-size);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--accent-warm);
+        }
+        .pricing-period {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+        }
+        .pricing-features {
+            list-style: none;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        .pricing-features li {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent-green);
+        }
+        /* ===========================================
+           CTA BUTTON
+           =========================================== */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--accent-warm);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            font-weight: 500;
+            padding: clamp(0.75rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2.5rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: var(--content-gap);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(212,165,116,0.3);
+        }
+        /* ===========================================
+           NAVIGATION
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(1rem, 2vw, 2rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: var(--accent-warm);
+            transform: scale(1.3);
+        }
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-warm);
+            z-index: 101;
+            transition: width 0.3s ease;
+        }
+        .keyboard-hint {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .keyboard-hint kbd {
+            background: rgba(255,255,255,0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        /* ===========================================
+           INLINE EDITING (Opt-In)
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+            background: var(--accent-warm);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--accent-warm);
+            color: var(--bg-primary);
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 9999;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        .edit-banner.show,
+        .edit-banner.active {
+            transform: translateY(0);
+        }
+        [contenteditable="true"] {
+            outline: 2px dashed rgba(212,165,116,0.5);
+            outline-offset: 4px;
+            cursor: text;
+        }
+        [contenteditable="true"]:hover {
+            outline-color: var(--accent-warm);
+        }
+        body.edit-active .slide {
+            padding-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots" id="navDots"></nav>
+
+    <!-- Keyboard Hint -->
+    <div class="keyboard-hint">
+        <kbd>↑</kbd><kbd>↓</kbd> 或 <kbd>空格</kbd> 翻页
+    </div>
+
+    <!-- Inline Edit Controls -->
+    <div class="edit-hotzone"></div>
+    <button class="edit-toggle" id="editToggle" title="编辑模式 (E)">✏️ 编辑</button>
+    <div class="edit-banner" id="editBanner">编辑模式 - 点击文字即可修改 · Ctrl+S 保存</div>
+
+    <!-- =========================================
+         SLIDE 1: TITLE
+         ========================================= -->
+    <section class="slide slide-title" id="slide-1">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+            <div class="shape shape-pink"></div>
+        </div>
+        <div class="slide-content slide-content-centered" style="padding-top: 0;">
+            <p class="eyebrow reveal" contenteditable="false">企业级解决方案</p>
+            <h1 class="reveal" contenteditable="false">智能进销存<br>管理系统</h1>
+            <div class="accent-line reveal"></div>
+            <p class="reveal" contenteditable="false" style="max-width: 500px; margin: 0 auto;">
+                采购 / 销售 / 库存 / 财务<br>一体化管理，让生意更简单
+            </p>
+            <a href="#slide-2" class="cta-button reveal">
+                了解更多
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 2: PAIN POINTS
+         ========================================= -->
+    <section class="slide" id="slide-2">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+        </div>
+        <div class="slide-content slide-content-left" style="padding-top: 0;">
+            <p class="eyebrow reveal">您的困扰</p>
+            <h2 class="reveal">传统管理模式的<br>三大痛点</h2>
+            <div class="accent-line accent-line-left reveal"></div>
+            <div class="feature-grid" style="margin-top: var(--content-gap);">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📊</div>
+                    <h3 contenteditable="false">数据孤岛</h3>
+                    <p contenteditable="false">Excel、纸质单据、多个系统，数据不同步，查询统计耗时费力</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">⏰</div>
+                    <h3 contenteditable="false">效率低下</h3>
+                    <p contenteditable="false">人工录入、反复核对、低级错误频发，员工加班成常态</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💰</div>
+                    <h3 contenteditable="false">成本高昂</h3>
+                    <p contenteditable="false">多套系统并行维护，IT投入大，小微企业难以承受</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 3: SOLUTION
+         ========================================= -->
+    <section class="slide" id="slide-3">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+        </div>
+        <div class="slide-content slide-content-centered" style="padding-top: 0;">
+            <p class="eyebrow reveal">我们的方案</p>
+            <h2 class="reveal" style="text-align: center;">一个平台，全搞定</h2>
+            <div class="accent-line reveal"></div>
+            <p class="reveal" contenteditable="false" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                专为成长型企业设计的智能进销存系统，一体化整合采购、销售、库存、财务四大核心模块
+            </p>
+            <div class="stats-row reveal">
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">80%+</div>
+                    <div class="stat-label" contenteditable="false">效率提升</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">50%+</div>
+                    <div class="stat-label" contenteditable="false">成本节省</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">99.9%</div>
+                    <div class="stat-label" contenteditable="false">数据准确</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 4: CORE FEATURES
+         ========================================= -->
+    <section class="slide" id="slide-4">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+        </div>
+        <div class="slide-content slide-content-left" style="padding-top: 0;">
+            <p class="eyebrow reveal">核心功能</p>
+            <h2 class="reveal">四大模块，<br>覆盖全业务流程</h2>
+            <div class="feature-grid" style="margin-top: var(--content-gap);">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🛒</div>
+                    <h3 contenteditable="false">采购管理</h3>
+                    <p contenteditable="false">智能采购建议、自动比价、供应商管理、采购订单跟踪</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💳</div>
+                    <h3 contenteditable="false">销售管理</h3>
+                    <p contenteditable="false">多渠道订单对接、自动报价、客户分级、业绩统计</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📦</div>
+                    <h3 contenteditable="false">库存管理</h3>
+                    <p contenteditable="false">实时库存监控、智能预警、批次管理、扫码出入库</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📈</div>
+                    <h3 contenteditable="false">财务管理</h3>
+                    <p contenteditable="false">自动记账、应收应付、成本核算、经营报表</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 5: HIGHLIGHTS
+         ========================================= -->
+    <section class="slide" id="slide-5">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+        </div>
+        <div class="slide-content slide-content-left" style="padding-top: 0;">
+            <p class="eyebrow reveal">产品亮点</p>
+            <h2 class="reveal">为什么选择我们？</h2>
+            <div class="accent-line accent-line-left reveal"></div>
+            <ul class="bullet-list" style="margin-top: var(--content-gap); max-width: 700px;">
+                <li class="reveal">
+                    <span class="bullet-icon">⚡</span>
+                    <div>
+                        <strong contenteditable="false">5分钟快速上手</strong>
+                        <p contenteditable="false">简洁界面设计，傻瓜式操作，无需专业培训</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="bullet-icon">📱</span>
+                    <div>
+                        <strong contenteditable="false">手机电脑随时用</strong>
+                        <p contenteditable="false">网页、手机APP、微信小程序多端同步，数据实时更新</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="bullet-icon">🔒</span>
+                    <div>
+                        <strong contenteditable="false">数据安全有保障</strong>
+                        <p contenteditable="false">银行级加密传输、本地+云端双重备份、权限分级控制</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="bullet-icon">🤖</span>
+                    <div>
+                        <strong contenteditable="false">AI智能加持</strong>
+                        <p contenteditable="false">智能补货建议、销售预测、异常预警，让决策更科学</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 6: SOCIAL PROOF
+         ========================================= -->
+    <section class="slide" id="slide-6">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+            <div class="shape shape-pink"></div>
+        </div>
+        <div class="slide-content slide-content-centered" style="padding-top: 0;">
+            <p class="eyebrow reveal">客户见证</p>
+            <h2 class="reveal">10000+ 企业的共同选择</h2>
+            <div class="accent-line reveal"></div>
+            <div class="stats-row reveal">
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">10000+</div>
+                    <div class="stat-label" contenteditable="false">服务企业</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">30+</div>
+                    <div class="stat-label" contenteditable="false">行业覆盖</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" contenteditable="false">98%</div>
+                    <div class="stat-label" contenteditable="false">客户好评</div>
+                </div>
+            </div>
+            <div class="reveal" style="margin-top: var(--content-gap); max-width: 600px;">
+                <p contenteditable="false" style="font-style: italic; font-family: var(--font-display); font-size: var(--h3-size); color: var(--text-primary);">
+                    "使用系统后，我们店的库存准确率从85%提升到99%，每个月盘点时间从3天缩短到2小时。"
+                </p>
+                <p contenteditable="false" style="margin-top: 1rem;">—— 张老板，某连锁超市负责人</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 7: PRICING
+         ========================================= -->
+    <section class="slide" id="slide-7">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+        </div>
+        <div class="slide-content slide-content-centered" style="padding-top: 0;">
+            <p class="eyebrow reveal">透明定价</p>
+            <h2 class="reveal">灵活方案，按需选择</h2>
+            <div class="accent-line reveal"></div>
+            <div class="pricing-grid reveal">
+                <div class="pricing-card">
+                    <div class="pricing-name" contenteditable="false">基础版</div>
+                    <div class="pricing-price" contenteditable="false">¥99</div>
+                    <div class="pricing-period" contenteditable="false">/月</div>
+                    <ul class="pricing-features">
+                        <li contenteditable="false">单店铺使用</li>
+                        <li contenteditable="false">基础进销存</li>
+                        <li contenteditable="false">5个账号</li>
+                        <li contenteditable="false">标准报表</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-name" contenteditable="false">标准版</div>
+                    <div class="pricing-price" contenteditable="false">¥299</div>
+                    <div class="pricing-period" contenteditable="false">/月</div>
+                    <ul class="pricing-features">
+                        <li contenteditable="false">多店铺管理</li>
+                        <li contenteditable="false">完整财务模块</li>
+                        <li contenteditable="false">20个账号</li>
+                        <li contenteditable="false">AI智能分析</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name" contenteditable="false">旗舰版</div>
+                    <div class="pricing-price" contenteditable="false">¥799</div>
+                    <div class="pricing-period" contenteditable="false">/月</div>
+                    <ul class="pricing-features">
+                        <li contenteditable="false">集团化管理</li>
+                        <li contenteditable="false">全功能开放</li>
+                        <li contenteditable="false">无限账号</li>
+                        <li contenteditable="false">专属客服</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SLIDE 8: CTA
+         ========================================= -->
+    <section class="slide" id="slide-8">
+        <div class="bg-shapes">
+            <div class="shape shape-warm"></div>
+            <div class="shape shape-gold"></div>
+            <div class="shape shape-pink"></div>
+        </div>
+        <div class="slide-content slide-content-centered" style="padding-top: 0;">
+            <p class="eyebrow reveal">立即开始</p>
+            <h2 class="reveal" contenteditable="false">免费试用15天<br>满意再付款</h2>
+            <div class="accent-line reveal"></div>
+            <p class="reveal" contenteditable="false" style="max-width: 450px; margin: 0 auto; text-align: center;">
+                无需绑定信用卡<br>专属客服一对一指导<br>数据迁移全程协助
+            </p>
+            <a href="javascript:void(0);" class="cta-button reveal">
+                马上试用
+                <span>→</span>
+            </a>
+            <div class="reveal" style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <p contenteditable="false" style="font-size: var(--h3-size);">📞</p>
+                    <p contenteditable="false">400-888-8888</p>
+                </div>
+                <div style="text-align: center;">
+                    <p contenteditable="false" style="font-size: var(--h3-size);">💬</p>
+                    <p contenteditable="false">在线客服</p>
+                </div>
+                <div style="text-align: center;">
+                    <p contenteditable="false" style="font-size: var(--h3-size);">🌐</p>
+                    <p contenteditable="false">www.example.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.totalSlides = this.slides.length;
+                this.isEditMode = false;
+
+                this.init();
+            }
+
+            init() {
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupProgressBar();
+                this.setupNavDots();
+                this.setupEditMode();
+                this.markFirstSlideVisible();
+            }
+
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const index = Array.from(this.slides).indexOf(entry.target);
+                            this.currentSlide = index;
+                            this.updateProgress();
+                            this.updateNavDots();
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (this.isEditMode && e.target.getAttribute('contenteditable')) return;
+
+                    switch(e.key) {
+                        case 'ArrowDown':
+                        case 'ArrowRight':
+                        case ' ':
+                        case 'PageDown':
+                            e.preventDefault();
+                            this.nextSlide();
+                            break;
+                        case 'ArrowUp':
+                        case 'ArrowLeft':
+                        case 'PageUp':
+                            e.preventDefault();
+                            this.prevSlide();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.goToSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.goToSlide(this.totalSlides - 1);
+                            break;
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                let startY = 0;
+                let startX = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    startY = e.touches[0].clientY;
+                    startX = e.touches[0].clientX;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    const endY = e.changedTouches[0].clientY;
+                    const endX = e.changedTouches[0].clientX;
+                    const diffY = startY - endY;
+                    const diffX = startX - endX;
+
+                    if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+                        if (diffY > 0) this.nextSlide();
+                        else this.prevSlide();
+                    }
+                }, { passive: true });
+            }
+
+            setupProgressBar() {
+                this.progressBar = document.getElementById('progressBar');
+            }
+
+            updateProgress() {
+                const progress = ((this.currentSlide + 1) / this.totalSlides) * 100;
+                this.progressBar.style.width = progress + '%';
+            }
+
+            setupNavDots() {
+                this.navDotsContainer = document.getElementById('navDots');
+                this.navDotsContainer.innerHTML = '';
+
+                this.slides.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot' + (index === 0 ? ' active' : '');
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                    this.navDotsContainer.appendChild(dot);
+                });
+            }
+
+            updateNavDots() {
+                const dots = this.navDotsContainer.querySelectorAll('.nav-dot');
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === this.currentSlide);
+                });
+            }
+
+            goToSlide(index) {
+                if (index >= 0 && index < this.totalSlides) {
+                    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            markFirstSlideVisible() {
+                setTimeout(() => {
+                    this.slides[0].classList.add('visible');
+                }, 100);
+            }
+
+            setupEditMode() {
+                const editToggle = document.getElementById('editToggle');
+                const editBanner = document.getElementById('editBanner');
+                const hotzone = document.querySelector('.edit-hotzone');
+                let hideTimeout = null;
+
+                const toggleEdit = () => {
+                    this.isEditMode = !this.isEditMode;
+                    document.body.classList.toggle('edit-active', this.isEditMode);
+                    editToggle.classList.toggle('active', this.isEditMode);
+                    editBanner.classList.toggle('active', this.isEditMode);
+
+                    const editables = document.querySelectorAll('[contenteditable]');
+                    editables.forEach(el => {
+                        el.contentEditable = this.isEditMode ? 'true' : 'false';
+                    });
+                };
+
+                editToggle.addEventListener('click', toggleEdit);
+
+                hotzone.addEventListener('mouseenter', () => {
+                    clearTimeout(hideTimeout);
+                    editToggle.classList.add('show');
+                });
+
+                hotzone.addEventListener('mouseleave', () => {
+                    hideTimeout = setTimeout(() => {
+                        if (!this.isEditMode) editToggle.classList.remove('show');
+                    }, 400);
+                });
+
+                editToggle.addEventListener('mouseenter', () => {
+                    clearTimeout(hideTimeout);
+                });
+
+                editToggle.addEventListener('mouseleave', () => {
+                    hideTimeout = setTimeout(() => {
+                        if (!this.isEditMode) editToggle.classList.remove('show');
+                    }, 400);
+                });
+
+                hotzone.addEventListener('click', toggleEdit);
+
+                document.addEventListener('keydown', (e) => {
+                    if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                        toggleEdit();
+                    }
+                    if (e.ctrlKey && e.key === 's') {
+                        e.preventDefault();
+                        this.exportFile();
+                    }
+                });
+            }
+
+            exportFile() {
+                const editables = Array.from(document.querySelectorAll('[contenteditable]'));
+                editables.forEach(el => el.removeAttribute('contenteditable'));
+                document.body.classList.remove('edit-active');
+                const editToggle = document.getElementById('editToggle');
+                const editBanner = document.getElementById('editBanner');
+                editToggle.classList.remove('active', 'show');
+                editBanner.classList.remove('active', 'show');
+
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+                document.body.classList.add('edit-active');
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+                editToggle.classList.add('active');
+
+                const blob = new Blob([html], { type: 'text/html' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = '进销存系统介绍.html';
+                a.click();
+                URL.revokeObjectURL(a.href);
+
+                alert('文件已保存！');
+            }
+        }
+
+        new SlidePresentation();
+    </script>
+</body>
+</html>
