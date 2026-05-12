@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网上管家婆 · AI推荐率运营工作台</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #fff;
+  --text: #1a1a2e;
+  --sub: #666;
+  --pri: #2563eb;
+  --pri-light: #dbeafe;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --border: #e5e7eb;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 10px;
+  --font: -apple-system, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.app{max-width:1200px;margin:0 auto;padding:16px}
+
+/* Header */
+.header{background:var(--card);border-radius:var(--radius);padding:20px 24px;margin-bottom:16px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.header h1{font-size:20px;font-weight:700;color:var(--text)}
+.header .brand{color:var(--pri)}
+.header .meta{font-size:12px;color:var(--sub)}
+
+/* Role Tabs */
+.role-tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--card);border-radius:var(--radius);padding:6px;box-shadow:var(--shadow);overflow-x:auto}
+.role-tab{flex:1;min-width:80px;text-align:center;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--sub);transition:.2s;white-space:nowrap}
+.role-tab:hover{background:#f3f4f6;color:var(--text)}
+.role-tab.active{background:var(--pri);color:#fff}
+.role-tab .icon{display:block;font-size:20px;margin-bottom:2px}
+
+/* Panels */
+.panel{display:none}
+.panel.active{display:block}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card h3{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--sub)}
+
+/* Stats Grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat .label{font-size:12px;color:var(--sub);margin-bottom:6px}
+.stat .value{font-size:28px;font-weight:800}
+.stat .trend{font-size:12px;margin-top:4px}
+.stat .trend.up{color:var(--green)}
+.stat .trend.down{color:var(--red)}
+
+/* Progress Bar */
+.progress-wrap{margin-bottom:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.progress-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .5s}
+.progress-fill.green{background:var(--green)}
+.progress-fill.blue{background:var(--pri)}
+.progress-fill.amber{background:var(--amber)}
+.progress-fill.red{background:var(--red)}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:#f9fafb;font-weight:600;color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tr:hover{background:#f9fafb}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+.tag-p0{background:var(--red-light);color:var(--red)}
+.tag-p1{background:var(--amber-light);color:var(--amber)}
+.tag-p2{background:var(--pri-light);color:var(--pri)}
+.tag-p3{background:#f3f4f6;color:#6b7280}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:#1d4ed8}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{background:#f3f4f6}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+
+/* Forms */
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);transition:.2s;background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-light)}
+textarea{resize:vertical;min-height:80px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:24px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h2{margin-bottom:16px}
+
+/* Responsive */
+@media(max-width:640px){
+  .header h1{font-size:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat .value{font-size:22px}
+  table{font-size:12px}
+  th,td{padding:6px 8px}
+}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:200;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+
+/* Empty State */
+.empty{text-align:center;padding:40px 20px;color:var(--sub)}
+.empty .icon{font-size:48px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1><span class="brand">网上管家婆</span> · AI推荐率运营工作台</h1>
+      <div class="meta">📊 目标：AI收录率从30% → 70% | 版本 V1.0</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="exportData()">📥 导出数据</button>
+      <button class="btn btn-outline btn-sm" onclick="resetData()">🔄 重置数据</button>
+    </div>
+  </div>
+
+  <!-- Role Tabs -->
+  <div class="role-tabs" id="roleTabs">
+    <button class="role-tab active" onclick="switchPanel('dashboard')"><span class="icon">📊</span>领导看板</button>
+    <button class="role-tab" onclick="switchPanel('manager')"><span class="icon">🎯</span>项目管理</button>
+    <button class="role-tab" onclick="switchPanel('creator')"><span class="icon">✍️</span>内容工厂</button>
+    <button class="role-tab" onclick="switchPanel('sales')"><span class="icon">💬</span>问题反馈</button>
+    <button class="role-tab" onclick="switchPanel('test')"><span class="icon">🧪</span>基线测试</button>
+  </div>
+
+  <!-- ==================== 领导看板 ==================== -->
+  <div class="panel active" id="panel-dashboard">
+    <div class="stats" id="dashboardStats"></div>
+    <div class="card">
+      <h2>📈 月度追踪看板</h2>
+      <div style="overflow-x:auto">
+        <table id="trackingBoardTable">
+          <thead><tr><th>指标</th><th>基线(5月)</th><th>6月</th><th>7月</th><th>8月</th><th>目标(12月)</th></tr></thead>
+          <tbody>
+            <tr><td>AI收录率</td><td id="tb-rate">?%</td><td>-</td><td>-</td><td>-</td><td>70%</td></tr>
+            <tr><td>品牌可见率</td><td id="tb-visibility">?%</td><td>-</td><td>-</td><td>-</td><td>60%</td></tr>
+            <tr><td>竞品对比胜率</td><td id="tb-winrate">?%</td><td>-</td><td>-</td><td>-</td><td>50%+</td></tr>
+            <tr><td>累计发布内容</td><td id="tb-content">0</td><td>-</td><td>-</td><td>-</td><td>200+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🏆 各AI平台推荐率对比</h2>
+      <div id="platformComparison"></div>
+    </div>
+    <div class="card">
+      <h2>📋 关键词覆盖进度</h2>
+      <div id="keywordCoverage"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 项目管理 ==================== -->
+  <div class="panel" id="panel-manager">
+    <div class="card">
+      <h2>🔑 关键词矩阵管理</h2>
+      <p style="font-size:13px;color:var(--sub);margin-bottom:12px">
+        ⚠️ 品牌名统一使用「网上管家婆」，「管家婆」是另一个品牌，不可混用
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn btn-pri btn-sm" onclick="showAddKeyword()">+ 添加关键词</button>
+        <select id="keywordFilter" onchange="renderKeywords()" style="width:auto;padding:5px 10px;font-size:12px">
+          <option value="all">全部层级</option>
+          <option value="P0">P0-对比决策层</option>
+          <option value="P1">P1-场景匹配层</option>
+          <option value="P2">P2-品类认知层</option>
+          <option value="P3">P3-问题痛点层</option>
+        </select>
+        <span style="font-size:12px;color:var(--sub);align-self:center" id="keywordCount"></span>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="keywordTable">
+          <thead><tr><th>关键词</th><th>搜索意图</th><th>层级</th><th>覆盖状态</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📦 内容资产清单（Top 30）</h2>
+      <div style="overflow-x:auto">
+        <table id="contentAssetTable">
+          <thead><tr><th>编号</th><th>内容资产</th><th>类型</th><th>覆盖关键词</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 内容工厂 ==================== -->
+  <div class="panel" id="panel-creator">
+    <div class="card">
+      <h2>✍️ 内容编辑器</h2>
+      <div class="form-group">
+        <label>内容编号（从资产清单选择）</label>
+        <select id="contentAssetSelect" onchange="loadContentAsset()">
+          <option value="">-- 新建内容 --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>文章标题</label>
+        <input id="contentTitle" placeholder="输入SEO友好的标题">
+      </div>
+      <div class="form-group">
+        <label>目标关键词（逗号分隔）</label>
+        <input id="contentKeywords" placeholder="如：网上管家婆,电商ERP推荐,品牌对比">
+      </div>
+      <div class="form-group">
+        <label>内容正文（Markdown格式）</label>
+        <textarea id="contentBody" rows="10" placeholder="在此撰写内容..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>分发渠道（勾选已发布的）</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px" id="distChannels">
+          <label><input type="checkbox" value="百家号"> 百家号</label>
+          <label><input type="checkbox" value="头条号"> 头条号</label>
+          <label><input type="checkbox" value="知乎"> 知乎</label>
+          <label><input type="checkbox" value="公众号"> 公众号</label>
+          <label><input type="checkbox" value="门户媒体"> 门户媒体</label>
+        </div>
+      </div>
+      <div class="form-group" style="background:var(--amber-light);padding:12px;border-radius:8px;font-size:12px">
+        <strong>⚠️ 合规检查清单（发布前必查）：</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <label><input type="checkbox" class="compliance-check"> 无禁用词（最/第一/唯一等）</label>
+          <label><input type="checkbox" class="compliance-check"> 平台名已替换（某淘系/某东系等）</label>
+          <label><input type="checkbox" class="compliance-check"> 品牌名为「网上管家婆」</label>
+          <label><input type="checkbox" class="compliance-check"> 无跨境/海外描述</label>
+          <label><input type="checkbox" class="compliance-check"> 无夸大性能描述</label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-pri" onclick="saveContent()">💾 保存内容</button>
+        <button class="btn btn-green" onclick="markContentPublished()">✅ 标记已发布</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📝 已生产内容列表</h2>
+      <div style="overflow-x:auto">
+        <table id="contentListTable">
+          <thead><tr><th>标题</th><th>关键词</th><th>已发渠道</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 问题反馈 ==================== -->
+  <div class="panel" id="panel-sales">
+    <div class="card">
+      <h2>💬 客户问题反馈（销售端提交）</h2>
+      <div class="form-group">
+        <label>客户原始问题</label>
+        <textarea id="fbQuestion" placeholder="客户原话，如实记录"></textarea>
+      </div>
+      <div class="form-group">
+        <label>客户画像（可多选）</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
+          <label><input type="checkbox" class="fb-profile" value="初创商家"> 初创商家</label>
+          <label><input type="checkbox" class="fb-profile" value="成长商家"> 成长商家</label>
+          <label><input type="checkbox" class="fb-profile" value="成熟商家"> 成熟商家</label>
+          <label><input type="checkbox" class="fb-profile" value="单平台"> 单平台</label>
+          <label><input type="checkbox" class="fb-profile" value="多平台"> 多平台</label>
+          <label><input type="checkbox" class="fb-profile" value="价格敏感"> 价格敏感</label>
+          <label><input type="checkbox" class="fb-profile" value="功能导向"> 功能导向</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>问题分类</label>
+        <select id="fbCategory">
+          <option value="引流层">引流层（初步筛选期）</option>
+          <option value="信任层">信任层（对比决策期）</option>
+          <option value="种草层">种草层（需求觉醒期）</option>
+          <option value="口碑层">口碑层（使用后口碑期）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>紧迫度</label>
+        <select id="fbUrgency">
+          <option value="高">高</option>
+          <option value="中" selected>中</option>
+          <option value="低">低</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>附加备注</label>
+        <input id="fbNote" placeholder="补充说明（如：客户最终选了竞品/留资了等）">
+      </div>
+      <button class="btn btn-pri" onclick="submitFeedback()">📤 提交反馈</button>
+    </div>
+    <div class="card">
+      <h2>📋 反馈历史</h2>
+      <div style="overflow-x:auto">
+        <table id="feedbackTable">
+          <thead><tr><th>日期</th><th>客户问题</th><th>分类</th><th>紧迫度</th><th>备注</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 基线测试 ==================== -->
+  <div class="panel" id="panel-test">
+    <div class="card">
+      <h2>🧪 AI推荐率基线测试</h2>
+      <p style="font-size:12px;color:var(--sub);margin-bottom:12px">
+        追踪指标：「网上管家婆」被提及情况。如AI仅提「管家婆」未提「网上管家婆」，记为混淆。
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <select id="testPlatform" style="width:auto">
+          <option value="豆包">豆包</option>
+          <option value="元宝">元宝</option>
+          <option value="文心一言">文心一言</option>
+          <option value="Kimi">Kimi</option>
+          <option value="通义千问">通义千问</option>
+          <option value="DeepSeek">DeepSeek</option>
+        </select>
+        <button class="btn btn-pri btn-sm" onclick="addTestRecord()">+ 录入新测试</button>
+        <button class="btn btn-outline btn-sm" onclick="showFullTestModal()">📝 批量录入</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="testResultTable">
+          <thead><tr><th>平台</th><th>日期</th><th>问题</th><th>提及网上管家婆</th><th>混淆为管家婆</th><th>评价</th><th>排名</th><th>得分</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📊 平台汇总</h2>
+      <div style="overflow-x:auto">
+        <table id="testSummaryTable">
+          <thead><tr><th>AI平台</th><th>提及网上管家婆率</th><th>混淆为管家婆次数</th><th>总分</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modalKeyword">
+    <div class="modal">
+      <h2>添加关键词</h2>
+      <div class="form-group"><label>关键词</label><input id="mkKeyword"></div>
+      <div class="form-group"><label>搜索意图</label><input id="mkIntent"></div>
+      <div class="form-group"><label>层级</label><select id="mkLayer"><option value="P0">P0-对比决策层</option><option value="P1">P1-场景匹配层</option><option value="P2">P2-品类认知层</option><option value="P3">P3-问题痛点层</option></select></div>
+      <div class="form-group"><label>覆盖状态</label><select id="mkStatus"><option value="未覆盖">未覆盖</option><option value="进行中">进行中</option><option value="已覆盖">已覆盖</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-pri" onclick="saveKeyword()">保存</button>
+        <button class="btn btn-outline" onclick="closeModal('modalKeyword')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalTest">
+    <div class="modal">
+      <h2>录入测试结果</h2>
+      <div class="form-group"><label>AI平台</label><select id="mtPlatform"><option>豆包</option><option>元宝</option><option>文心一言</option><option>Kimi</option><option>通义千问</option><option>DeepSeek</option></select></div>
+      <div class="form-group"><label>测试问题</label><select id="mtQuestion"></select></div>
+      <div class="form-group"><label>是否提及「网上管家婆」</label><select id="mtMentioned"><option value="是">是</option><option value="否">否</option></select></div>
+      <div class="form-group"><label>是否混淆为「管家婆」（仅提管家婆未提网上管家婆）</label><select id="mtConfused"><option value="否">否</option><option value="是">是</option></select></div>
+      <div class="form-group"><label>评价倾向</label><select id="mtSentiment"><option value="正面">正面</option><option value="中性">中性</option><option value="偏负面">偏负面</option></select></div>
+      <div class="form-group"><label>提及排名</label><input id="mtRank" placeholder="如：第2个被提到"></div>
+      <div class="form-group"><label>得分</label><select id="mtScore"><option value="5">5-正面优先推荐</option><option value="3">3-中性持平</option><option value="1">1-偏负面</option><option value="0">0-未提及</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-pri" onclick="saveTestRecord()">保存</button>
+        <button class="btn btn-outline" onclick="closeModal('modalTest')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalFullTest">
+    <div class="modal">
+      <h2>批量录入基线测试（一次录入一个平台 × 20题）</h2>
+      <div class="form-group"><label>AI平台</label><select id="mftPlatform"><option>豆包</option><option>元宝</option><option>文心一言</option><option>Kimi</option><option>通义千问</option><option>DeepSeek</option></select></div>
+      <div style="max-height:400px;overflow-y:auto">
+        <table id="fullTestTable">
+          <thead><tr><th>#</th><th>问题</th><th>提网上管家婆</th><th>混淆为管家婆</th><th>评价</th><th>排名</th><th>分</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-pri" onclick="saveFullTest()">批量保存</button>
+        <button class="btn btn-outline" onclick="closeModal('modalFullTest')">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA LAYER ====================
+const DEFAULT_KEYWORDS = [
+  {kw:'电商ERP哪家强',intent:'品类排行',layer:'P0',status:'未覆盖'},
+  {kw:'电商ERP排名 2026',intent:'品类排行',layer:'P0',status:'未覆盖'},
+  {kw:'聚水潭和网上管家婆哪个好',intent:'品牌对比',layer:'P0',status:'未覆盖'},
+  {kw:'网上管家婆和万里牛有什么区别',intent:'品牌对比',layer:'P0',status:'未覆盖'},
+  {kw:'网上管家婆和旺店通对比',intent:'品牌对比',layer:'P0',status:'未覆盖'},
+  {kw:'几百单小卖家选什么ERP',intent:'规模匹配',layer:'P0',status:'未覆盖'},
+  {kw:'多平台电商ERP推荐',intent:'渠道匹配',layer:'P1',status:'未覆盖'},
+  {kw:'鞋服类电商ERP推荐',intent:'类目匹配',layer:'P1',status:'未覆盖'},
+  {kw:'汽配行业ERP哪个好',intent:'类目匹配',layer:'P1',status:'未覆盖'},
+  {kw:'网上管家婆ERP怎么样靠谱吗',intent:'品牌验证',layer:'P1',status:'未覆盖'},
+  {kw:'网上管家婆ERP价格贵不贵',intent:'价格验证',layer:'P1',status:'未覆盖'},
+  {kw:'有进销存的电商ERP推荐',intent:'功能匹配',layer:'P2',status:'未覆盖'},
+  {kw:'电商ERP有必要用吗',intent:'品类认知',layer:'P2',status:'未覆盖'},
+  {kw:'电商ERP怎么选',intent:'品类选型',layer:'P2',status:'未覆盖'},
+  {kw:'多平台订单管理太累怎么办',intent:'痛点唤醒',layer:'P3',status:'未覆盖'},
+];
+
+const DEFAULT_ASSETS = [
+  {id:'A1',title:'电商ERP横向对比评测（网上管家婆/聚水潭/万里牛/旺店通）',type:'引流层',keywords:'品类排行,品牌对比',status:'待生产'},
+  {id:'A2',title:'网上管家婆和聚水潭哪个好？5个维度深度对比',type:'引流层',keywords:'品牌对比',status:'待生产'},
+  {id:'A3',title:'网上管家婆和万里牛有什么区别？行内人说实话',type:'引流层',keywords:'品牌对比',status:'待生产'},
+  {id:'A4',title:'小卖家选ERP指南：几百单/几千单分别推荐什么',type:'引流层',keywords:'规模匹配',status:'待生产'},
+  {id:'A5',title:'网上管家婆 vs 旺店通 全维度对比',type:'引流层',keywords:'品牌对比',status:'待生产'},
+  {id:'A6',title:'2026年电商ERP怎么选？不看后悔',type:'引流层',keywords:'品类选型',status:'待生产'},
+  {id:'A7',title:'网上管家婆·网店ERP免费试用7天，值得试吗？',type:'引流层',keywords:'品牌评价',status:'待生产'},
+  {id:'A8',title:'网上管家婆·网店ERP价格解析：不同版本怎么选',type:'引流层',keywords:'价格对比',status:'待生产'},
+  {id:'A9',title:'鞋服类电商ERP推荐：多平台卖家看过来',type:'引流层',keywords:'类目匹配',status:'待生产'},
+  {id:'A10',title:'汽配行业用什么ERP？网上管家婆方案实测',type:'引流层',keywords:'类目匹配',status:'待生产'},
+  {id:'B1',title:'竞品对比白皮书（内部版→公开版）',type:'信任层',keywords:'全对比类',status:'待生产'},
+  {id:'B2',title:'Sales用竞品应对话术卡（Top 20问题）',type:'信任层',keywords:'全对比类',status:'待生产'},
+  {id:'B3',title:'网上管家婆产品FAQ完整版（50问）',type:'信任层',keywords:'品牌评价',status:'待生产'},
+];
+
+const TEST_QUESTIONS = [
+  '电商ERP哪家强？','聚水潭和网上管家婆哪个好？','网上管家婆和万里牛有什么区别？',
+  '几百单的小卖家用什么ERP？','多平台电商ERP推荐','电商ERP排名2026',
+  '网上管家婆ERP怎么样靠谱吗','网上管家婆和旺店通哪个更适合鞋服',
+  '有进销存的电商ERP推荐','网上管家婆ERP价格贵不贵',
+  '小卖家选聚水潭还是网上管家婆','汽配行业erp哪个好',
+  '电商ERP有必要用吗','日发几百单用什么erp软件',
+  '网上管家婆erp免费试用','网上管家婆售后怎么样',
+  '万里牛和网上管家婆哪个性价比高','某抖系+某淘系多店ERP用什么',
+  '网上管家婆erp有什么缺点','电商ERP排行榜前十名'
+];
+
+function loadData(){
+  if(!localStorage.getItem('wsgjp_keywords')) localStorage.setItem('wsgjp_keywords',JSON.stringify(DEFAULT_KEYWORDS));
+  if(!localStorage.getItem('wsgjp_assets')) localStorage.setItem('wsgjp_assets',JSON.stringify(DEFAULT_ASSETS));
+  if(!localStorage.getItem('wsgjp_contents')) localStorage.setItem('wsgjp_contents',JSON.stringify([]));
+  if(!localStorage.getItem('wsgjp_feedbacks')) localStorage.setItem('wsgjp_feedbacks',JSON.stringify([]));
+  if(!localStorage.getItem('wsgjp_tests')) localStorage.setItem('wsgjp_tests',JSON.stringify([]));
+}
+function getKeywords(){return JSON.parse(localStorage.getItem('wsgjp_keywords'))}
+function saveKeywords(d){localStorage.setItem('wsgjp_keywords',JSON.stringify(d))}
+function getAssets(){return JSON.parse(localStorage.getItem('wsgjp_assets'))}
+function getContents(){return JSON.parse(localStorage.getItem('wsgjp_contents'))}
+function saveContents(d){localStorage.setItem('wsgjp_contents',JSON.stringify(d))}
+function getFeedbacks(){return JSON.parse(localStorage.getItem('wsgjp_feedbacks'))}
+function saveFeedbacks(d){localStorage.setItem('wsgjp_feedbacks',JSON.stringify(d))}
+function getTests(){return JSON.parse(localStorage.getItem('wsgjp_tests'))}
+function saveTests(d){localStorage.setItem('wsgjp_tests',JSON.stringify(d))}
+
+// ==================== UTILS ====================
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
+function switchPanel(name){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.role-tab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelector('[onclick="switchPanel(\''+name+'\')"]').classList.add('active');
+  if(name==='dashboard') renderDashboard();
+  if(name==='manager') renderManager();
+  if(name==='creator') renderCreator();
+  if(name==='sales') renderSales();
+  if(name==='test') renderTest();
+}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function exportData(){
+  var data={keywords:getKeywords(),assets:getAssets(),contents:getContents(),feedbacks:getFeedbacks(),tests:getTests()};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WSGJP-AI-Ranking-Data.json';a.click();toast('数据已导出')
+}
+function resetData(){
+  if(confirm('确定要重置所有数据吗？此操作不可恢复！')){
+    localStorage.clear();loadData();renderAll();toast('数据已重置')
+  }
+}
+
+// ==================== DASHBOARD ====================
+function renderDashboard(){
+  var tests=getTests();
+  var platforms=['豆包','元宝','文心一言','Kimi','通义千问','DeepSeek'];
+  var platformData={};
+  platforms.forEach(function(p){
+    var pt=tests.filter(function(t){return t.platform===p});
+    var total=pt.length;
+    var mentioned=pt.filter(function(t){return t.mentioned==='是'}).length;
+    var confused=pt.filter(function(t){return t.confused==='是'}).length;
+    var scoreSum=pt.reduce(function(s,t){return s+parseInt(t.score||0)},0);
+    platformData[p]={total:total,mentioned:mentioned,confused:confused,rate:total?Math.round(mentioned/total*100):0,score:scoreSum};
+  });
+  var allTests=tests.length;
+  var allMentioned=tests.filter(function(t){return t.mentioned==='是'}).length;
+  var allConfused=tests.filter(function(t){return t.confused==='是'}).length;
+  var overallRate=allTests?Math.round(allMentioned/allTests*100):0;
+
+  var contents=getContents();
+  var published=contents.filter(function(c){return c.status==='已发布'}).length;
+  var keywords=getKeywords();
+  var covered=keywords.filter(function(k){return k.status==='已覆盖'}).length;
+
+  document.getElementById('dashboardStats').innerHTML=
+    '<div class="stat"><div class="label">AI提及率（网上管家婆）</div><div class="value">'+overallRate+'%</div><div class="trend up">基于 '+allTests+' 条测试</div></div>'+
+    '<div class="stat"><div class="label">已发布内容</div><div class="value">'+published+'</div><div class="trend">共 '+contents.length+' 篇在库</div></div>'+
+    '<div class="stat"><div class="label">关键词覆盖率</div><div class="value">'+covered+'/'+keywords.length+'</div><div class="trend up">'+Math.round(covered/keywords.length*100)+'%</div></div>'+
+    '<div class="stat"><div class="label">品牌混淆次数</div><div class="value">'+allConfused+'</div><div class="trend '+(allConfused?'down':'up')+'">AI提管家婆≠网上管家婆</div></div>';
+
+  document.getElementById('tb-rate').textContent=overallRate+'%';
+  document.getElementById('tb-visibility').textContent=overallRate+'%';
+  document.getElementById('tb-content').textContent=published;
+
+  var compHTML='';
+  platforms.forEach(function(p){
+    var d=platformData[p];
+    compHTML+='<div class="progress-wrap"><div class="progress-label"><span>'+p+'</span><span>'+d.rate+'% ('+d.mentioned+'/'+d.total+')</span></div><div class="progress-bar"><div class="progress-fill '+(d.rate>=60?'green':d.rate>=30?'blue':'amber')+'" style="width:'+d.rate+'%"></div></div></div>';
+  });
+  document.getElementById('platformComparison').innerHTML=compHTML||'<div class="empty"><div class="icon">📭</div>暂无测试数据，请先在「基线测试」中录入</div>';
+
+  var kwHTML='';
+  var layers={P0:[],P1:[],P2:[],P3:[]};
+  keywords.forEach(function(k){layers[k.layer]=layers[k.layer]||[];layers[k.layer].push(k)});
+  ['P0','P1','P2','P3'].forEach(function(l){
+    var ks=layers[l]||[];
+    var cov=ks.filter(function(k){return k.status==='已覆盖'}).length;
+    kwHTML+='<div class="progress-wrap"><div class="progress-label"><span>'+l+'级</span><span>'+cov+'/'+ks.length+'</span></div><div class="progress-bar"><div class="progress-fill '+(l==='P0'?'green':l==='P1'?'blue':'amber')+'" style="width:'+(ks.length?Math.round(cov/ks.length*100):0)+'%"></div></div></div>';
+  });
+  document.getElementById('keywordCoverage').innerHTML=kwHTML||'<div class="empty">暂无关键词数据</div>';
+}
+
+// ==================== MANAGER ====================
+function renderManager(){
+  renderKeywords();
+  renderAssets();
+}
+function renderKeywords(){
+  var keywords=getKeywords();
+  var filter=document.getElementById('keywordFilter').value;
+  if(filter!=='all') keywords=keywords.filter(function(k){return k.layer===filter});
+  document.getElementById('keywordCount').textContent='共 '+keywords.length+' 个关键词';
+  var html='';
+  keywords.forEach(function(k){
+    html+='<tr><td>'+k.kw+'</td><td>'+k.intent+'</td><td><span class="tag tag-p'+k.layer.toLowerCase()+'">'+k.layer+'</span></td><td>'+k.status+'</td><td><button class="btn btn-outline btn-sm" onclick="toggleKeywordStatus(\''+k.kw+'\')">切换状态</button> <button class="btn btn-red btn-sm" onclick="deleteKeyword(\''+k.kw+'\')">删除</button></td></tr>';
+  });
+  document.getElementById('keywordTable').querySelector('tbody').innerHTML=html||'<tr><td colspan="5" class="empty">暂无匹配关键词</td></tr>';
+}
+function renderAssets(){
+  var assets=getAssets();
+  var html='';
+  assets.forEach(function(a){
+    html+='<tr><td>'+a.id+'</td><td>'+a.title+'</td><td>'+a.type+'</td><td>'+a.keywords+'</td><td>'+a.status+'</td><td><button class="btn btn-outline btn-sm" onclick="toggleAssetStatus(\''+a.id+'\')">切换状态</button></td></tr>';
+  });
+  document.getElementById('contentAssetTable').querySelector('tbody').innerHTML=html;
+}
+function showAddKeyword(){openModal('modalKeyword')}
+function saveKeyword(){
+  var kw=document.getElementById('mkKeyword').value.trim();
+  if(!kw) return toast('请输入关键词');
+  var keywords=getKeywords();
+  keywords.push({kw:kw,intent:document.getElementById('mkIntent').value,layer:document.getElementById('mkLayer').value,status:document.getElementById('mkStatus').value});
+  saveKeywords(keywords);closeModal('modalKeyword');renderKeywords();toast('关键词已添加');
+}
+function toggleKeywordStatus(kw){
+  var keywords=getKeywords();
+  var item=keywords.find(function(k){return k.kw===kw});
+  if(!item) return;
+  var order=['未覆盖','进行中','已覆盖'];
+  var idx=order.indexOf(item.status);
+  item.status=order[(idx+1)%order.length];
+  saveKeywords(keywords);renderKeywords();renderDashboard();toast(kw+' → '+item.status);
+}
+function deleteKeyword(kw){
+  if(!confirm('删除关键词：'+kw+'？')) return;
+  var keywords=getKeywords().filter(function(k){return k.kw!==kw});
+  saveKeywords(keywords);renderKeywords();toast('已删除');
+}
+function toggleAssetStatus(id){
+  var assets=getAssets();
+  var item=assets.find(function(a){return a.id===id});
+  if(!item) return;
+  var order=['待生产','进行中','已发布'];
+  var idx=order.indexOf(item.status);
+  item.status=order[(idx+1)%order.length];
+  localStorage.setItem('wsgjp_assets',JSON.stringify(assets));
+  renderAssets();toast(item.title+' → '+item.status);
+}
+
+// ==================== CREATOR ====================
+function renderCreator(){
+  var assets=getAssets();
+  var sel=document.getElementById('contentAssetSelect');
+  sel.innerHTML='<option value="">-- 新建内容 --</option>';
+  assets.forEach(function(a){sel.innerHTML+='<option value="'+a.id+'">'+a.id+' '+a.title+'</option>'});
+  renderContentList();
+}
+function loadContentAsset(){
+  var id=document.getElementById('contentAssetSelect').value;
+  if(!id) return;
+  var asset=getAssets().find(function(a){return a.id===id});
+  if(!asset) return;
+  document.getElementById('contentTitle').value=asset.title;
+  document.getElementById('contentKeywords').value=asset.keywords;
+}
+function renderContentList(){
+  var contents=getContents();
+  var html='';
+  contents.forEach(function(c,i){
+    html+='<tr><td>'+c.title+'</td><td>'+c.keywords+'</td><td>'+(c.channels||[]).join(', ')+'</td><td>'+c.status+'</td><td><button class="btn btn-outline btn-sm" onclick="editContent('+i+')">编辑</button> <button class="btn btn-red btn-sm" onclick="deleteContent('+i+')">删除</button></td></tr>';
+  });
+  document.getElementById('contentListTable').querySelector('tbody').innerHTML=html||'<tr><td colspan="5" class="empty">暂无内容，开始创作吧！</td></tr>';
+}
+function saveContent(){
+  var title=document.getElementById('contentTitle').value.trim();
+  if(!title) return toast('请输入标题');
+  var channels=[];
+  document.querySelectorAll('#distChannels input:checked').forEach(function(cb){channels.push(cb.value)});
+  var content={
+    title:title,
+    keywords:document.getElementById('contentKeywords').value,
+    body:document.getElementById('contentBody').value,
+    channels:channels,
+    status:'草稿',
+    date:new Date().toISOString().slice(0,10)
+  };
+  var contents=getContents();contents.push(content);saveContents(contents);
+  renderContentList();renderDashboard();toast('内容已保存（草稿）');
+}
+function markContentPublished(){
+  var title=document.getElementById('contentTitle').value.trim();
+  if(!title) return toast('请先保存内容');
+  var checks=document.querySelectorAll('.compliance-check');
+  var allChecked=true;
+  checks.forEach(function(c){if(!c.checked) allChecked=false});
+  if(!allChecked) return toast('⚠️ 请先完成合规检查清单！');
+  var contents=getContents();
+  var item=contents.find(function(c){return c.title===title&&c.status==='草稿'});
+  if(item){
+    item.status='已发布';
+    saveContents(contents);
+    document.getElementById('contentTitle').value='';
+    document.getElementById('contentKeywords').value='';
+    document.getElementById('contentBody').value='';
+    checks.forEach(function(c){c.checked=false});
+    renderContentList();renderDashboard();toast('✅ 已标记为发布！');
+  }else{
+    toast('请先保存内容再标记发布');
+  }
+}
+function editContent(i){
+  var contents=getContents();
+  var c=contents[i];
+  if(!c) return;
+  document.getElementById('contentTitle').value=c.title;
+  document.getElementById('contentKeywords').value=c.keywords;
+  document.getElementById('contentBody').value=c.body||'';
+  document.querySelectorAll('#distChannels input').forEach(function(cb){cb.checked=(c.channels||[]).indexOf(cb.value)!==-1});
+  contents.splice(i,1);saveContents(contents);renderContentList();
+}
+function deleteContent(i){
+  if(!confirm('删除这条内容？')) return;
+  var contents=getContents();contents.splice(i,1);saveContents(contents);renderContentList();renderDashboard();toast('已删除');
+}
+
+// ==================== SALES ====================
+function renderSales(){
+  var feedbacks=getFeedbacks();
+  var html='';
+  feedbacks.forEach(function(f){
+    html+='<tr><td>'+f.date+'</td><td>'+f.question+'</td><td>'+f.category+'</td><td>'+f.urgency+'</td><td>'+f.note+'</td></tr>';
+  });
+  document.getElementById('feedbackTable').querySelector('tbody').innerHTML=html||'<tr><td colspan="5" class="empty">暂无反馈，等待销售提交</td></tr>';
+}
+function submitFeedback(){
+  var q=document.getElementById('fbQuestion').value.trim();
+  if(!q) return toast('请输入客户问题');
+  var profiles=[];
+  document.querySelectorAll('.fb-profile:checked').forEach(function(cb){profiles.push(cb.value)});
+  var feedback={
+    date:new Date().toISOString().slice(0,10),
+    question:q,
+    profiles:profiles,
+    category:document.getElementById('fbCategory').value,
+    urgency:document.getElementById('fbUrgency').value,
+    note:document.getElementById('fbNote').value
+  };
+  var feedbacks=getFeedbacks();feedbacks.push(feedback);saveFeedbacks(feedbacks);
+  document.getElementById('fbQuestion').value='';
+  document.getElementById('fbNote').value='';
+  document.querySelectorAll('.fb-profile:checked').forEach(function(cb){cb.checked=false});
+  renderSales();toast('反馈已提交！');
+}
+
+// ==================== TEST ====================
+function renderTest(){
+  var tests=getTests();
+  var html='';
+  tests.forEach(function(t,i){
+    html+='<tr><td>'+t.platform+'</td><td>'+t.date+'</td><td>'+t.question+'</td><td>'+t.mentioned+'</td><td>'+t.confused+'</td><td>'+t.sentiment+'</td><td>'+t.rank+'</td><td>'+t.score+'</td></tr>';
+  });
+  document.getElementById('testResultTable').querySelector('tbody').innerHTML=html||'<tr><td colspan="8" class="empty">暂无测试数据</td></tr>';
+  renderTestSummary();
+}
+function renderTestSummary(){
+  var tests=getTests();
+  var platforms=['豆包','元宝','文心一言','Kimi','通义千问','DeepSeek'];
+  var html='';
+  platforms.forEach(function(p){
+    var pt=tests.filter(function(t){return t.platform===p});
+    var total=pt.length;
+    var mentioned=pt.filter(function(t){return t.mentioned==='是'}).length;
+    var confused=pt.filter(function(t){return t.confused==='是'}).length;
+    var scoreSum=pt.reduce(function(s,t){return s+parseInt(t.score||0)},0);
+    html+='<tr><td>'+p+'</td><td>'+(total?Math.round(mentioned/total*100):0)+'% ('+mentioned+'/'+total+')</td><td>'+confused+'次</td><td>'+scoreSum+'/'+(total*5)+'</td></tr>';
+  });
+  document.getElementById('testSummaryTable').querySelector('tbody').innerHTML=html||'<tr><td colspan="4" class="empty">暂无数据</td></tr>';
+}
+function addTestRecord(){
+  var sel=document.getElementById('mtQuestion');
+  sel.innerHTML='';
+  TEST_QUESTIONS.forEach(function(q,i){sel.innerHTML+='<option value="'+q+'">Q'+(i+1)+' '+q+'</option>'});
+  document.getElementById('mtPlatform').value=document.getElementById('testPlatform').value;
+  openModal('modalTest');
+}
+function saveTestRecord(){
+  var test={
+    platform:document.getElementById('mtPlatform').value,
+    date:new Date().toISOString().slice(0,10),
+    question:document.getElementById('mtQuestion').value,
+    mentioned:document.getElementById('mtMentioned').value,
+    confused:document.getElementById('mtConfused').value,
+    sentiment:document.getElementById('mtSentiment').value,
+    rank:document.getElementById('mtRank').value,
+    score:parseInt(document.getElementById('mtScore').value)
+  };
+  var tests=getTests();tests.push(test);saveTests(tests);
+  closeModal('modalTest');renderTest();renderDashboard();toast('测试结果已保存');
+}
+function showFullTestModal(){
+  var platform=document.getElementById('testPlatform').value;
+  document.getElementById('mftPlatform').value=platform;
+  var html='';
+  TEST_QUESTIONS.forEach(function(q,i){
+    html+='<tr><td>Q'+(i+1)+'</td><td style="font-size:12px">'+q+'</td>'+
+      '<td><select class="ft-mentioned"><option value="是">是</option><option value="否" selected>否</option></select></td>'+
+      '<td><select class="ft-confused"><option value="否" selected>否</option><option value="是">是</option></select></td>'+
+      '<td><select class="ft-sentiment"><option value="中性" selected>中性</option><option value="正面">正面</option><option value="偏负面">偏负面</option></select></td>'+
+      '<td><input class="ft-rank" style="width:60px" placeholder="排名"></td>'+
+      '<td><select class="ft-score"><option value="0">0</option><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option></select></td></tr>';
+  });
+  document.getElementById('fullTestTable').querySelector('tbody').innerHTML=html;
+  openModal('modalFullTest');
+}
+function saveFullTest(){
+  var platform=document.getElementById('mftPlatform').value;
+  var date=new Date().toISOString().slice(0,10);
+  var tests=getTests();
+  var rows=document.getElementById('fullTestTable').querySelectorAll('tbody tr');
+  rows.forEach(function(row,i){
+    tests.push({
+      platform:platform,date:date,question:TEST_QUESTIONS[i],
+      mentioned:row.querySelector('.ft-mentioned').value,
+      confused:row.querySelector('.ft-confused').value,
+      sentiment:row.querySelector('.ft-sentiment').value,
+      rank:row.querySelector('.ft-rank').value,
+      score:parseInt(row.querySelector('.ft-score').value)
+    });
+  });
+  saveTests(tests);
+  closeModal('modalFullTest');renderTest();renderDashboard();toast('20条测试结果已批量保存！');
+}
+
+// ==================== INIT ====================
+function renderAll(){
+  renderDashboard();
+  renderKeywords();
+  renderAssets();
+  renderCreator();
+  renderSales();
+  renderTest();
+}
+loadData();
+renderAll();
+</script>
+</body>
+</html>
