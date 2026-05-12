@@ -128,9 +128,12 @@ textarea{resize:vertical;min-height:80px}
       <h1><span class="brand">网上管家婆</span> · AI推荐率运营工作台</h1>
       <div class="meta">📊 目标：AI收录率从30% → 70% | 版本 V1.0</div>
     </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-outline btn-sm" onclick="exportData()">📥 导出数据</button>
-      <button class="btn btn-outline btn-sm" onclick="resetData()">🔄 重置数据</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="syncStatus" style="font-size:12px;padding:4px 10px;border-radius:12px;background:#f3f4f6;color:#6b7280">💻 本地模式</span>
+      <button class="btn btn-outline btn-sm" onclick="syncFromCloud()">☁️ 从云端拉取</button>
+      <button class="btn btn-outline btn-sm" onclick="syncToCloud()">⬆️ 推送到云端</button>
+      <button class="btn btn-outline btn-sm" onclick="exportData()">📥 导出</button>
+      <button class="btn btn-outline btn-sm" onclick="resetData()">🔄 重置</button>
     </div>
   </div>
 
@@ -464,14 +467,65 @@ function loadData(){
   if(!localStorage.getItem('wsgjp_tests')) localStorage.setItem('wsgjp_tests',JSON.stringify([]));
 }
 function getKeywords(){return JSON.parse(localStorage.getItem('wsgjp_keywords'))}
-function saveKeywords(d){localStorage.setItem('wsgjp_keywords',JSON.stringify(d))}
+function saveKeywords(d){localStorage.setItem('wsgjp_keywords',JSON.stringify(d));cloudSave('keywords',d)}
 function getAssets(){return JSON.parse(localStorage.getItem('wsgjp_assets'))}
+function saveAssets(d){localStorage.setItem('wsgjp_assets',JSON.stringify(d));cloudSave('assets',d)}
 function getContents(){return JSON.parse(localStorage.getItem('wsgjp_contents'))}
-function saveContents(d){localStorage.setItem('wsgjp_contents',JSON.stringify(d))}
+function saveContents(d){localStorage.setItem('wsgjp_contents',JSON.stringify(d));cloudSave('contents',d)}
 function getFeedbacks(){return JSON.parse(localStorage.getItem('wsgjp_feedbacks'))}
-function saveFeedbacks(d){localStorage.setItem('wsgjp_feedbacks',JSON.stringify(d))}
+function saveFeedbacks(d){localStorage.setItem('wsgjp_feedbacks',JSON.stringify(d));cloudSave('feedbacks',d)}
 function getTests(){return JSON.parse(localStorage.getItem('wsgjp_tests'))}
-function saveTests(d){localStorage.setItem('wsgjp_tests',JSON.stringify(d))}
+function saveTests(d){localStorage.setItem('wsgjp_tests',JSON.stringify(d));cloudSave('tests',d)}
+
+// ==================== CLOUD SYNC ====================
+var cloudMode = false;
+var cloudBase = '';
+
+function detectCloudMode(){
+  var isRemote = location.protocol.startsWith('http') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+  if(isRemote){
+    cloudMode = true;
+    cloudBase = location.origin;
+    document.getElementById('syncStatus').textContent = '☁️ 云端模式';
+    document.getElementById('syncStatus').style.background = '#dcfce7';
+    document.getElementById('syncStatus').style.color = '#16a34a';
+    syncFromCloud();
+  }
+}
+
+function cloudSave(key, data){
+  if(!cloudMode || !cloudBase) return;
+  fetch(cloudBase+'/api/'+key,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({_replace_all:true,data:data})
+  }).catch(function(){});
+}
+
+function syncToCloud(){
+  if(!cloudBase){toast('⚠️ 云端地址未配置，请先部署到线上');return}
+  var all={keywords:getKeywords(),assets:getAssets(),contents:getContents(),feedbacks:getFeedbacks(),tests:getTests()};
+  fetch(cloudBase+'/api/import',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(all)
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d.ok){toast('✅ 数据已推送到云端！所有人刷新后可见')}else{toast('❌ 推送失败: '+d.error)}
+  }).catch(function(){toast('❌ 推送失败，请确认已部署到线上')});
+}
+
+function syncFromCloud(){
+  if(!cloudBase){toast('⚠️ 云端地址未配置');return}
+  fetch(cloudBase+'/api/all').then(function(r){return r.json()}).then(function(d){
+    if(d.keywords) localStorage.setItem('wsgjp_keywords',JSON.stringify(d.keywords));
+    if(d.assets) localStorage.setItem('wsgjp_assets',JSON.stringify(d.assets));
+    if(d.contents) localStorage.setItem('wsgjp_contents',JSON.stringify(d.contents));
+    if(d.feedbacks) localStorage.setItem('wsgjp_feedbacks',JSON.stringify(d.feedbacks));
+    if(d.tests) localStorage.setItem('wsgjp_tests',JSON.stringify(d.tests));
+    renderAll();
+    toast('✅ 已从云端同步最新数据！');
+  }).catch(function(){toast('❌ 同步失败，请确认已部署到线上')});
+}
 
 // ==================== UTILS ====================
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
@@ -603,7 +657,7 @@ function toggleAssetStatus(id){
   var order=['待生产','进行中','已发布'];
   var idx=order.indexOf(item.status);
   item.status=order[(idx+1)%order.length];
-  localStorage.setItem('wsgjp_assets',JSON.stringify(assets));
+  saveAssets(assets);
   renderAssets();toast(item.title+' → '+item.status);
 }
 
@@ -801,6 +855,7 @@ function renderAll(){
   renderTest();
 }
 loadData();
+detectCloudMode();
 renderAll();
 </script>
 </body>
